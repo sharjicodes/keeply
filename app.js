@@ -868,7 +868,7 @@ async function sync(action) {
         modal.close();
         toast("Cloud copy updated");
       } catch (err) {
-        toast(err.message);
+        $(".error").textContent = err.message;
         e.target.disabled = false;
       }
     };
@@ -882,7 +882,7 @@ async function sync(action) {
           type = "All";
           commit(next, "Library restored", true);
         } catch {
-          toast("Invalid cloud copy");
+          $(".error").textContent = "Invalid cloud copy";
         }
       };
   } catch (e) {
@@ -911,6 +911,7 @@ function manage(settings) {
                 email ? "Sync library" : "Sign in with Google",
               )
             : "") +
+          (email ? btn("logout", "", "Sign out") : "") +
           btn("export", "download", "Export library") +
           '<label>Restore a Keeply backup<input type="file" id="backup" accept=".json"></label>' +
           (db.items.some((i) => i.sample)
