@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Keeply — Your personal library</title>
+    <meta name="description" content="Save links, notes and images in a searchable, offline-friendly library. Organize collections and set reading reminders with Keeply.">
+    <meta property="og:title" content="Keeply — Save it now. Find it later.">
+    <meta property="og:description" content="Your links, notes and images together in one personal library.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sharjicodes.github.io/keeply/">
+    <link rel="canonical" href="https://sharjicodes.github.io/keeply/">
+    <meta property="og:image" content="https://sharjicodes.github.io/keeply/social.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#7051e8" />
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body>
+    <div id="shade"></div>
+    <aside>
+      <div class="logo"><img src="/mark.svg" alt="" />Keeply</div>
+      <nav id="nav"></nav>
+      <div class="spacer"></div>
+      <div class="sketch">
+        <svg
+          viewBox="0 0 200 104"
+          fill="none"
+          stroke="#9784d9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.6"
+        >
+          <path
+            d="M5 88Q35 105 71 78C116 40 54 35 62 63S125 69 145 37"
+            stroke-dasharray="4 6"
+          />
+          <g class="plane">
+            <path
+              fill="#e0d8ff"
+              d="M115 24L183 6 151 55 141 36 127 44 129 30Z"
+            />
+            <path d="M129 30L183 6 141 36M127 44L137 33 141 36" />
+          </g>
+          <path d="M16 31q6 0 6-8 0 8 6 8-6 0-6 8 0-8-6-8M173 77h8m-4-4v8" />
+        </svg>
+      </div>
+      <button data-act="settings" class="setting">
+        <i data-lucide="settings-2"></i> Settings
+      </button>
+    </aside>
+    <main>
+      <header>
+        <button id="menu" data-act="menu" aria-label="Menu">
+          <i data-lucide="menu"></i></button
+        ><label class="search"
+          ><i data-lucide="search"></i
+          ><input
+            id="query"
+            type="search"
+            placeholder="Search your saves..."
+            aria-label="Search your saves"
+          /><kbd>/</kbd></label
+        ><button class="primary" data-act="new" aria-label="Add new">
+          <i data-lucide="plus"></i><span>Add new</span></button
+        ><button
+          data-act="theme"
+          id="theme"
+          aria-label="Toggle dark mode"
+        ></button
+        ><button
+          class="avatar"
+          data-act="settings"
+          aria-label="Profile settings"
+        >
+          S
+        </button>
+      </header>
+      <section>
+        <div id="welcome">
+          <div class="hello">
+            <div id="date"></div>
+            <div id="greeting"></div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="title">
+            <h1></h1>
+            <span id="count"></span>
+          </div>
+          <div class="tools">
+            <div id="filters"></div>
+            <div class="right">
+              <label class="sort"
+                ><i data-lucide="arrow-down-wide-narrow"></i><span>Newest</span
+                ><i data-lucide="chevron-down"></i
+                ><select aria-label="Sort saves">
+                  <option>Newest</option>
+                  <option>Oldest</option>
+                  <option>A–Z</option>
+                </select></label
+              >
+              <div id="views"></div>
+            </div>
+          </div>
+        </div>
+        <div id="grid"></div>
+      </section>
+    </main>
+    <dialog></dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

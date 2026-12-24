@@ -1,0 +1,268 @@
+#tour {
+  display: none;
+}
+.landing #tour {
+  display: block;
+  background: #f8f7ff;
+  color: #241c44;
+}
+#explore {
+  margin-left: auto;
+  font-size: 14px;
+  color: white;
+  background: #ffffff12;
+  border: 1px solid #ffffff38;
+  padding: 11px 18px;
+  border-radius: 32px;
+}
+#explore:hover {
+  background: #ffffff25;
+}
+#airship {
+  translate: 0 var(--lift, 0px);
+}
+.orbit {
+  position: absolute;
+  inset: 8% -6%;
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  z-index: -1;
+}
+.orbit.second {
+  inset: -16% -5%;
+  transform: rotate(32deg);
+  border-style: dashed;
+}
+.orbit:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  background: white;
+  box-shadow: 0 0 18px white;
+  border-radius: 50%;
+}
+.tourInner {
+  width: min(1120px, 86%);
+  margin: auto;
+  text-align: center;
+  padding-top: 90px;
+}
+#tour small {
+  letter-spacing: 2px;
+  color: #7353cd;
+  font-weight: 700;
+}
+#tour h2 {
+  font: 600 clamp(38px, 5vw, 78px)/1.1 "DM Sans Variable";
+  letter-spacing: -0.065em;
+  margin: 22px 0 36px;
+}
+#tour em {
+  font: italic 1.12em "Instrument Serif";
+  color: #7550ce;
+  letter-spacing: -0.03em;
+}
+#tabs button {
+  padding: 10px clamp(9px, 2vw, 24px);
+  border-radius: 32px;
+  color: #362757;
+  background: transparent;
+  font-size: 14px;
+}
+#tabs button[aria-pressed="true"] {
+  background: #392961;
+  color: white;
+}
+#examples,
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 32px 0 108px;
+  text-align: left;
+}
+.example,
+.steps > div {
+  background: white;
+  box-shadow: 0 12px 45px #3221600c;
+  border-radius: 22px;
+  padding: 12px;
+  overflow: hidden;
+}
+.example img,
+.example p {
+  width: 100%;
+  height: 195px;
+  object-fit: cover;
+  display: block;
+  border-radius: 15px;
+  margin: 0;
+}
+.example p {
+  padding: 24px;
+  background: #fff1d2;
+  white-space: pre-line;
+  overflow: hidden;
+  font: 24px "Instrument Serif";
+}
+.example strong {
+  display: block;
+  margin: 16px 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.steps {
+  margin-bottom: 40px;
+}
+.steps > div {
+  padding: 32px;
+  line-height: 1.6;
+  color: #625978;
+}
+.steps h3 {
+  color: #281f44;
+  font-size: 21px;
+  margin: 22px 0 10px;
+  letter-spacing: -0.035em;
+}
+.steps svg {
+  width: 44px;
+  height: 44px;
+  color: #7655da;
+  background: #f0edff;
+  padding: 10px;
+  border-radius: 14px;
+}
+#tour footer {
+  margin-top: 88px;
+  border-top: 1px solid #dcd6ea;
+  padding: 28px 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+#tour a {
+  color: inherit;
+}
+#tour #startTour {
+  background: #5636be;
+  color: white;
+  padding: 16px 28px;
+}
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro > div,
+  .brand,
+  .example,
+  .revealed,
+  .home #summary button,
+  .blank {
+    animation: riseIn 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .intro > div,
+  .example:nth-child(2),
+  .steps > div:nth-child(2) {
+    animation-delay: 0.09s;
+  }
+  .example:nth-child(3),
+  .steps > div:nth-child(3) {
+    animation-delay: 0.18s;
+  }
+  .orbit {
+    animation: halo 6s ease-in-out infinite alternate;
+  }
+  @keyframes halo {
+    to {
+      rotate: 16deg;
+      scale: 1.07;
+    }
+  }
+}
+@media (max-width: 740px) {
+  #examples,
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 58px;
+  }
+  .example:nth-child(n + 3) {
+    display: none;
+  }
+  .tourInner {
+    width: 90%;
+    padding-top: 56px;
+  }
+  .steps > div {
+    padding: 22px;
+  }
+  #explore {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+}
+.dropHere {
+  outline: 2px dashed #9162ff;
+  transform: scale(1.035);
+  background: #835bef22 !important;
+}
+.generated {
+  flex-direction: column;
+  background: linear-gradient(135deg, #e9e2ff, #c6e2ff);
+  gap: 10px;
+}
+.generated b {
+  font-size: 35px;
+  line-height: 60px;
+  width: 60px;
+  text-align: center;
+  border-radius: 18px;
+  background: #fff;
+  color: #513ea5;
+}
+.extras {
+  margin: 12px 0;
+}
+.extras summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#reminders {
+  display: none;
+}
+.home #reminders:not(:empty) {
+  display: flex;
+  overflow: auto;
+  gap: 10px;
+  padding: 16px 0 4px;
+}
+#reminders button,
+#sharing button {
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: #8555d51a;
+  white-space: nowrap;
+  gap: 8px;
+}
+#sharing button {
+  margin: 0 0 16px;
+}
+#reminders svg,
+#sharing svg {
+  width: 16px;
+}
+.blank {
+  padding: 48px 20px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #926eff0e, #6699ff12);
+  border: 1px dashed #9976f355;
+}

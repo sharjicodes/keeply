@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Save to Keeply",
+  "version": "1.0.0",
+  "description": "Review a link and optional screenshot in your Keeply library.",
+  "permissions": ["activeTab", "scripting"],
+  "action": { "default_popup": "popup.html", "default_title": "Save to Keeply" }
+}
